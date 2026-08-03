@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#70d2ff">
+  <title>四年级度量衡原DOC冒险游戏</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="横版冒险游戏画面"></canvas>
+
+  <div id="hud">
+    <div class="panel">
+      <div><span id="name">冒险者</span> · HP <span id="hpText">100</span></div>
+      <div class="bar"><i id="hpFill"></i></div>
+      <div class="mini">金币 <span id="coins">0</span>　击败 <span id="kills">0</span>　宠物 <span id="petCount">0</span></div>
+    </div>
+    <div class="panel right">
+      <div id="stage">A组</div>
+      <div id="progress">0 / 0</div>
+      <div class="bar"><i id="progFill"></i></div>
+    </div>
+  </div>
+
+  <div id="controls">
+    <div class="control-group">
+      <button class="control" data-key="left" aria-label="向左">◀</button>
+      <button class="control" data-key="right" aria-label="向右">▶</button>
+    </div>
+    <div class="control-group">
+      <button class="control skill" data-key="skill" aria-label="技能">✦</button>
+      <button class="control jump" data-key="jump" aria-label="跳跃">↑</button>
+      <button class="control attack" data-key="attack" aria-label="攻击">⚔</button>
+    </div>
+  </div>
+
+  <button id="lobbyBtn" class="side-button right-button">返回大厅</button>
+  <button id="bookBtn" class="side-button book-button">错题本</button>
+  <button id="rankBtn" class="side-button rank-button">排行榜</button>
+  <button id="musicBtn" class="side-button music-button">音乐：开</button>
+
+  <div id="desktopHint">电脑：A/D 或 ←/→ 移动 · W/空格跳跃 · J攻击 · K技能</div>
+  <div id="toast"></div>
+
+  <section id="start" class="overlay show">
+    <div class="card">
+      <h1>四年级度量衡 · 原DOC冒险</h1>
+      <p>题目、图表及参考答案只读取你上传的原DOC。自由选择A–R组。</p>
+      <div class="instruction">
+        <b>电脑：</b>A/D或方向键移动，W/↑/空格跳跃，J/Z攻击，K/X技能。<br>
+        <b>手机：</b>使用屏幕按钮。
+      </div>
+      <input id="nameInput" value="Jayden" maxlength="12" placeholder="输入名字">
+      <div id="groupGrid" class="grid"></div>
+    </div>
+  </section>
+
+  <section id="quiz" class="overlay">
+    <div class="card">
+      <div class="meta"><span id="qMeta"></span><span id="qTotal"></span></div>
+      <div id="qIntro"></div>
+      <div id="qImages" class="source-images"></div>
+      <div id="qText"></div>
+      <div id="opts"></div>
+      <div id="textAnswer" class="answer-row hidden">
+        <input id="answerInput" placeholder="根据原题输入答案">
+        <button id="submitAnswer" class="primary">提交</button>
+      </div>
+      <div id="feedback" class="feedback"></div>
+    </div>
+  </section>
+
+  <section id="revive" class="overlay">
+    <div class="card">
+      <h2>死亡复活题</h2>
+      <p>随机抽取原DOC题目。答对恢复50 HP。</p>
+      <div id="reviveImages" class="source-images"></div>
+      <div id="reviveQ" class="revive-question"></div>
+      <div id="reviveOpts"></div>
+      <div id="reviveInput" class="answer-row hidden">
+        <input id="reviveAnswer" placeholder="输入答案">
+        <button id="reviveSubmit" class="primary">复活</button>
+      </div>
+      <div id="reviveFeedback" class="feedback"></div>
+    </div>
+  </section>
+
+  <section id="wrongBook" class="overlay">
+    <div class="card">
+      <h2>错题本</h2>
+      <div id="wrongList" class="list"></div>
+      <button class="primary" data-close="wrongBook">返回游戏</button>
+    </div>
+  </section>
+
+  <section id="ranking" class="overlay">
+    <div class="card">
+      <h2>本机排行榜</h2>
+      <div id="rankList" class="list"></div>
+      <button class="primary" data-close="ranking">返回游戏</button>
+    </div>
+  </section>
+
+  <section id="ending" class="overlay">
+    <div class="card">
+      <h2 id="endingTitle"></h2>
+      <div id="endingText" class="item"></div>
+      <button id="replay" class="primary">重玩本组</button>
+      <button id="endingLobby" class="secondary">选择其他组</button>
+    </div>
+  </section>
+</div>
+
+<script src="./questions.js"></script>
+<script src="./game.js"></script>
+</body>
+</html>
